@@ -57,7 +57,6 @@ class StationaryPoint:
     coordinates: np.ndarray
     imaginary_frequency: Optional[float] = None
 
-    
     @property
     def number_of_atoms(self) -> int:
         """Return the total number of atoms in the molecule.
@@ -84,7 +83,6 @@ class ElectronicMethod:
     rung: MethodRung
     basis_set: str
 
-    
     @property
     def label(self) -> str:
         """Return a unique label combining method name and basis set.
@@ -133,7 +131,6 @@ class PotentialEnergySurfaceDataset:
     )
     records: List[CalculationRecord] = field(default_factory=list)
 
-    
     def add_geometry(self, point: StationaryPoint) -> None:
         """Register a reference stationary-point geometry.
 
@@ -144,7 +141,6 @@ class PotentialEnergySurfaceDataset:
         """
         self.reference_geometries[point.name] = point
 
-    
     def add_record(self, record: CalculationRecord) -> None:
         """Append a single calculation record to the dataset.
 
@@ -155,7 +151,6 @@ class PotentialEnergySurfaceDataset:
         """
         self.records.append(record)
 
-        
     def get_methods(
         self, basis_set: Optional[str] = None
     ) -> List[ElectronicMethod]:
@@ -172,7 +167,6 @@ class PotentialEnergySurfaceDataset:
                 seen_methods[record.method.label] = record.method
         return list(seen_methods.values())
 
-        
     def get_relative_energies(
         self,
         method_label: str,
@@ -211,6 +205,6 @@ class PotentialEnergySurfaceDataset:
 
         reference_energy = energy_map[reference_point]
         return {
-            point_name: (energy_hartree - reference_energy)*HARTREE_TO_EV
+            point_name: (energy_hartree - reference_energy) * HARTREE_TO_EV
             for point_name, energy_hartree in energy_map.items()
         }
