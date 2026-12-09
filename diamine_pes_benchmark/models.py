@@ -105,6 +105,14 @@ class CalculationRecord:
         Total electronic energy in Hartree.
     :param converged:
         Flag indicating whether the calculation converged.
+     :param scf_converged:
+        Flag indicating whether SCF converged at least once.
+    :param opt_converged:
+        Flag indicating whether geometry optimization converged.
+    :param terminated_normally:
+        Flag indicating whether ORCA terminated normally.
+    :param imaginary_freq_count:
+        Number of imaginary (negative) vibrational frequencies.
     :param geometry:
         Optional stationary-point geometry associated with this record.
     """
@@ -113,6 +121,10 @@ class CalculationRecord:
     method: ElectronicMethod
     energy_hartree: float
     converged: bool = True
+    scf_converged: bool = True
+    opt_converged: bool = False
+    terminated_normally: bool = True
+    imaginary_freq_count: int = 0
     geometry: Optional[StationaryPoint] = None
 
 

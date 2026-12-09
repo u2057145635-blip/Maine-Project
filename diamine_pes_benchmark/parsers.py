@@ -161,7 +161,7 @@ def read_orca_output(
         opt_converged,
         terminated_normally,
         scf_converged_count,
-        _,
+        imaginary_freq_count,
     ) = _extract_orca_diagnostics(path)
 
     if final_energy is None:
@@ -178,5 +178,9 @@ def read_orca_output(
         method=method,
         energy_hartree=final_energy,
         converged=converged,
+        scf_converged=scf_converged,
+        opt_converged=opt_converged,
+        terminated_normally=terminated_normally,
+        imaginary_freq_count=imaginary_freq_count,
         geometry=geometry,
     )
