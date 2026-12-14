@@ -184,3 +184,4 @@ def read_orca_output(
         imaginary_freq_count=imaginary_freq_count,
         geometry=geometry,
     )
+    def _extract_pybest_diagnostics(
